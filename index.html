@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAMEPLAY - Univers Gaming</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#">GAME<span>PLAY</span></a>
+    <div class="top-actions">
+      <span class="online">● EN LIGNE</span>
+      <button id="soundBtn">🔊 Son</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">TON UNIVERS GAMING</p>
+      <h1>PLAY BEYOND <span>LIMITS</span></h1>
+      <p>Découvre des mondes, relève des défis et bats tes records.</p>
+      <a href="#games" class="main-button">EXPLORER LES JEUX ↓</a>
+    </section>
+
+    <section id="games" class="games-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ARCADE UNIVERSE</p>
+          <h2>Choisis ton jeu</h2>
+        </div>
+        <span id="gameCount">11 JEUX</span>
+      </div>
+      <div id="gameGrid" class="game-grid"></div>
+    </section>
+
+    <section id="playSection" class="play-section hidden">
+      <div class="play-heading">
+        <div>
+          <p class="eyebrow">ZONE DE JEU</p>
+          <h2 id="currentGameTitle">Neon Runner</h2>
+        </div>
+        <button id="backBtn" class="secondary-button">← Retour</button>
+      </div>
+      <div id="gameContainer">
+        <div id="gameHUD">
+          <span> SCORE : <b id="score">0</b></span>
+          <span> RECORD : <b id="best">0</b></span>
+        </div>
+        <div id="threeContainer"></div>
+        <div id="gameMessage">
+          <h3 id="messageTitle">NEON RUNNER</h3>
+          <p id="messageText">Évite les obstacles et bats ton record !</p>
+          <button id="startBtn" class="main-button">JOUER</button>
+        </div>
+      </div>
+      <p class="controls">Commandes : ← → ou A / D pour bouger · Espace pour sauter · P pour pause</p>
+    </section>
+  </main>
+
+  <footer>
+    <a class="logo" href="#">GAME<span>PLAY</span></a>
+    <p>Créé pour les passionnés de jeux vidéo.</p>
+  </footer>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
