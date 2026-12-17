@@ -2,79 +2,71 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GAMEPLAY — Jeux 3D</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GAMEPLAY – Jeux 3D dans ton navigateur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
-      }
-    }
-  </script>
-  <script type="module" src="game.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="logo" href="#">GAME<span>PLAY</span></a>
-    <div class="top-label">ARCADE 3D · PLAY YOUR WORLD</div>
-  </header>
 
-  <main>
-    <section class="hero">
-      <p class="eyebrow">TON UNIVERS DE JEUX</p>
-      <h1>Choisis ton <span>aventure.</span></h1>
-      <p>11 expériences 3D à découvrir. Chaque jeu a ses propres objectifs.</p>
+  <!-- MENU : les cartes sont déjà là ; le script les remplace en ajoutant les clics et les records -->
+  <main id="menu">
+    <header class="top">
+      <h1 class="logo">GAME<span>PLAY</span></h1>
+      <p class="tag">8 jeux 3D qui se lancent en un clic. Choisis le tien.</p>
+    </header>
+    <section id="grid" class="grid" aria-label="Liste des jeux">
+      <button type="button" class="card" style="--c1:#22c55e;--c2:#065f46"><span class="emoji">⚽</span><h3>Penalty Foot</h3><p>Tirs au but en 3D : bats le gardien sur 5 penaltys.</p><span class="best">Record : 0</span><span class="play">Jouer</span></button>
+      <button type="button" class="card" style="--c1:#f97316;--c2:#9f1239"><span class="emoji">🏎️</span><h3>Turbo Route</h3><p>Course de voiture 3D : double le trafic sans toucher personne.</p><span class="best">Record : 0</span><span class="play">Jouer</span></button>
+      <button type="button" class="card" style="--c1:#8b5cf6;--c2:#db2777"><span class="emoji">🚀</span><h3>Cosmo Jump 3D</h3><p>Platformer 3D : saute d’île en île, ramasse les cristaux, écrase les slimes et franchis le portail.</p><span class="best">Record : 0</span><span class="play">Jouer</span></button>
+      <button type="button" class="card" style="--c1:#06b6d4;--c2:#7c3aed"><span class="emoji">🏃</span><h3>Neon Rush</h3><p>Runner infini de nuit : change de voie, saute, glisse et ramasse les orbes.</p><span class="best">Record : 0</span><span class="play">Jouer</span></button>
+      <button type="button" class="card" style="--c1:#0ea5e9;--c2:#312e81"><span class="emoji">🛸</span><h3>Astro Défense</h3><p>Pilote ton vaisseau, détruis les astéroïdes et les soucoupes avant qu’ils ne te touchent.</p><span class="best">Record : 0</span><span class="play">Jouer</span></button>
+      <button type="button" class="card" style="--c1:#84cc16;--c2:#14532d"><span class="emoji">🐍</span><h3>Serpent 3D</h3><p>Le classique du serpent, en 3D : grandis sans toucher un mur ni ta queue.</p><span class="best">Record : 0</span><span class="play">Jouer</span></button>
+      <button type="button" class="card" style="--c1:#38bdf8;--c2:#0369a1"><span class="emoji">🐤</span><h3>Piou Piou 3D</h3><p>Un petit oiseau, des colonnes, un seul bouton : jusqu’où iras-tu ?</p><span class="best">Record : 0</span><span class="play">Jouer</span></button>
+      <button type="button" class="card" style="--c1:#f472b6;--c2:#7c3aed"><span class="emoji">🧱</span><h3>Tour Infinie</h3><p>Pose chaque bloc pile sur le précédent : ce qui dépasse tombe, la tour rétrécit.</p><span class="best">Record : 0</span><span class="play">Jouer</span></button>
     </section>
-
-    <section class="toolbar">
-      <input id="search" type="search" placeholder="Rechercher un jeu...">
-      <select id="category">
-        <option value="all">Tous les jeux</option>
-        <option value="action">Action</option>
-        <option value="aventure">Aventure</option>
-        <option value="course">Course</option>
-        <option value="horreur">Horreur</option>
-        <option value="sport">Sport</option>
-      </select>
-    </section>
-
-    <section id="games" class="games-grid"></section>
+    <footer class="foot">En jeu : P ou Échap = pause · R = recommencer · Entrée = démarrer</footer>
   </main>
 
-  <div id="gameModal" class="modal hidden">
-    <div class="game-window">
-      <div class="game-header">
-        <div>
-          <p class="eyebrow">GAMEPLAY ARCADE</p>
-          <h2 id="gameTitle">Jeu</h2>
-        </div>
-        <button id="closeGame" class="close-btn" aria-label="Fermer">✕</button>
-      </div>
-
-      <div id="gameViewport">
-        <div id="hud">
-          <span id="objective">Objectif</span>
-          <span id="score">Score : 0</span>
-        </div>
-        <div id="gameMessage" class="game-message">
-          <h3 id="messageTitle">Prêt ?</h3>
-          <p id="messageText">Clique sur jouer pour commencer.</p>
-          <button id="startGame" class="primary-btn">JOUER</button>
-        </div>
-        <div id="touchControls">
-          <button data-control="left">◀</button>
-          <button data-control="jump">▲</button>
-          <button data-control="right">▶</button>
-          <button data-control="action">●</button>
-        </div>
-      </div>
-
-      <div class="game-footer">
-        <span id="controlsText">Commandes : flèches / espace</span>
-        <button id="restartGame" class="secondary-btn">Recommencer</button>
+  <!-- SCÈNE DE JEU -->
+  <div id="stage" class="hidden">
+    <div id="hud">
+      <button id="btn-menu" class="hbtn" type="button">☰ Menu</button>
+      <div class="hname" id="hud-name"></div>
+      <div class="hstat">Score <b id="hud-score">0</b></div>
+      <div class="hstat">Record <b id="hud-best">0</b></div>
+      <button id="btn-pause" class="hbtn" type="button" title="Pause (P)">⏸</button>
+      <button id="btn-restart" class="hbtn" type="button" title="Recommencer (R)">↻</button>
+    </div>
+    <div id="info"></div>
+    <div id="flash"></div>
+    <div id="overlay" class="hidden">
+      <div class="panel">
+        <h2 id="ov-title"></h2>
+        <p id="ov-text"></p>
+        <div id="ov-btns"></div>
       </div>
     </div>
   </div>
+
+  <div id="errbar" role="alert"></div>
+
+  <script>
+    window.addEventListener('error', function (e) {
+      var b = document.getElementById('errbar');
+      if (b) { b.style.display = 'block'; b.textContent = 'Erreur : ' + (e.message || 'script') ; }
+    });
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    if (!window.THREE) {
+      var b = document.getElementById('errbar');
+      b.style.display = 'block';
+      b.textContent = "Three.js n'a pas pu se charger : vérifie ta connexion internet puis recharge la page.";
+    }
+  </script>
+  <script src="gameplay.js"></script>
 </body>
 </html>
