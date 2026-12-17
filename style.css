@@ -173,5 +173,3 @@ button:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
   .card, #ov-btns button { transition: none; }
   #flash.show { animation-duration: .01s; }
 }
-
-  #errbar { display:none; position:fixed; left:12px; right:12px; bottom:12px; z-index:99; padding:12px 16px; border-radius:12px; background:#ff4f7b; color:#fff; font-weight:700; font-size:.95rem; }
