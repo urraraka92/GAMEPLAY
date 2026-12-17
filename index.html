@@ -2,51 +2,79 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GAMEPLAY – Jeux 3D dans ton navigateur</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAMEPLAY — Jeux 3D</title>
   <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="game.js"></script>
 </head>
 <body>
+  <header class="topbar">
+    <a class="logo" href="#">GAME<span>PLAY</span></a>
+    <div class="top-label">ARCADE 3D · PLAY YOUR WORLD</div>
+  </header>
 
-  <!-- ===== MENU ===== -->
-  <main id="menu">
-    <header class="top">
-      <h1 class="logo">GAME<span>PLAY</span></h1>
-      <p class="tag">8 jeux 3D qui se lancent en un clic. Choisis le tien.</p>
-    </header>
-    <section id="grid" class="grid" aria-label="Liste des jeux"></section>
-    <footer class="foot">En jeu : P ou Échap = pause · R = recommencer · Entrée = démarrer</footer>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">TON UNIVERS DE JEUX</p>
+      <h1>Choisis ton <span>aventure.</span></h1>
+      <p>11 expériences 3D à découvrir. Chaque jeu a ses propres objectifs.</p>
+    </section>
+
+    <section class="toolbar">
+      <input id="search" type="search" placeholder="Rechercher un jeu...">
+      <select id="category">
+        <option value="all">Tous les jeux</option>
+        <option value="action">Action</option>
+        <option value="aventure">Aventure</option>
+        <option value="course">Course</option>
+        <option value="horreur">Horreur</option>
+        <option value="sport">Sport</option>
+      </select>
+    </section>
+
+    <section id="games" class="games-grid"></section>
   </main>
 
-  <!-- ===== SCÈNE DE JEU ===== -->
-  <div id="stage" class="hidden">
-    <div id="hud">
-      <button id="btn-menu" class="hbtn" type="button">☰ Menu</button>
-      <div class="hname" id="hud-name"></div>
-      <div class="hstat">Score <b id="hud-score">0</b></div>
-      <div class="hstat">Record <b id="hud-best">0</b></div>
-      <button id="btn-pause" class="hbtn" type="button" title="Pause (P)">⏸</button>
-      <button id="btn-restart" class="hbtn" type="button" title="Recommencer (R)">↻</button>
-    </div>
-    <div id="info"></div>
-    <div id="flash"></div>
-    <div id="overlay" class="hidden">
-      <div class="panel">
-        <h2 id="ov-title"></h2>
-        <p id="ov-text"></p>
-        <div id="ov-btns"></div>
+  <div id="gameModal" class="modal hidden">
+    <div class="game-window">
+      <div class="game-header">
+        <div>
+          <p class="eyebrow">GAMEPLAY ARCADE</p>
+          <h2 id="gameTitle">Jeu</h2>
+        </div>
+        <button id="closeGame" class="close-btn" aria-label="Fermer">✕</button>
+      </div>
+
+      <div id="gameViewport">
+        <div id="hud">
+          <span id="objective">Objectif</span>
+          <span id="score">Score : 0</span>
+        </div>
+        <div id="gameMessage" class="game-message">
+          <h3 id="messageTitle">Prêt ?</h3>
+          <p id="messageText">Clique sur jouer pour commencer.</p>
+          <button id="startGame" class="primary-btn">JOUER</button>
+        </div>
+        <div id="touchControls">
+          <button data-control="left">◀</button>
+          <button data-control="jump">▲</button>
+          <button data-control="right">▶</button>
+          <button data-control="action">●</button>
+        </div>
+      </div>
+
+      <div class="game-footer">
+        <span id="controlsText">Commandes : flèches / espace</span>
+        <button id="restartGame" class="secondary-btn">Recommencer</button>
       </div>
     </div>
   </div>
-
-  <!-- ===== THREE.JS (CDN, avec copie locale de secours) ===== -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script>window.THREE || document.write('<script src="js/lib/three.min.js"><\/script>');</script>
-
-  <!-- ===== TOUT LE JEU EN UN SEUL FICHIER ===== -->
-  <script src="gameplay.js"></script>
 </body>
 </html>
